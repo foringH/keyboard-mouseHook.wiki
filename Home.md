@@ -53,3 +53,51 @@ public void mouseEnable()
             
 }
 ````
+7. All the key events are suppressed in HookManager_KeyDown & HookManager_KeyUp, setting the value of ( KeyEventArgs e ) e.SuppressKeyPress to ‘true’. So the Key press events are not passed to the system to process it, rather it says to the system that the key press has been handled.
+````
+private void HookManager_KeyDown(object sender, KeyEventArgs e)
+{
+    Console.WriteLine(e.KeyData.ToString() + " Pressed");
+
+    if (e.KeyCode == Keys.Escape)
+    {
+        keyFlag = 0;
+        mouseFlag = 0;
+    }
+
+    if (keyFlag == 1)
+    {
+        e.SuppressKeyPress = true;
+    }
+}
+
+private void HookManager_KeyUp(object sender, KeyEventArgs e)
+{
+    Console.WriteLine(e.KeyData.ToString() + " Released");
+
+    if (e.KeyCode == Keys.Escape)
+    {
+         keyFlag = 0;
+         mouseFlag = 0;
+    }
+            
+    if (keyFlag == 1)
+    {
+        e.SuppressKeyPress = true;
+    }
+}
+````
+8. The ‘Esc’ key is used to enable both the mouse & keyboard in case you disable both in HookManager_KeyUp & HookManager_KeyDown method. So it sets the keyFlag & mouseFlag to ‘0’.<br>
+9.All the mouse click events are also suppressed in HookManage_MouseDown method. When the value of mouseFlag is equal to ‘1’.  The mouse click event ( MouseEventExtArgs e) e.Handled is set to ‘true’. So the mouse click event is not passed to the System rather it says to the system that the event has been handled. 
+````
+private void HookManager_MouseDown(object sender, MouseEventExtArgs e)
+{
+    Console.WriteLine(e.Button.ToString() + " Pressed");
+     
+    if (mouseFlag == 1)
+    {
+        e.Handled = true;
+    }
+
+}
+````
