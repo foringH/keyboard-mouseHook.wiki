@@ -87,8 +87,8 @@ private void HookManager_KeyUp(object sender, KeyEventArgs e)
     }
 }
 ````
-8. The ‘Esc’ key is used to enable both the mouse & keyboard in case you disable both in HookManager_KeyUp & HookManager_KeyDown method. So it sets the keyFlag & mouseFlag to ‘0’.<br>
-9.All the mouse click events are also suppressed in HookManage_MouseDown method. When the value of mouseFlag is equal to ‘1’.  The mouse click event ( MouseEventExtArgs e) e.Handled is set to ‘true’. So the mouse click event is not passed to the System rather it says to the system that the event has been handled. 
+8. The ‘Esc’ key is used to enable both the mouse & keyboard in case you disable both in HookManager_KeyUp & HookManager_KeyDown method. So it sets the keyFlag & mouseFlag to ‘0.<br> 
+9. All the mouse click events are also suppressed in HookManage_MouseDown method. When the value of mouseFlag is equal to ‘1’.  The mouse click event ( MouseEventExtArgs e) e.Handled is set to ‘true’. So the mouse click event is not passed to the System rather it says to the system that the event has been handled. 
 ````
 private void HookManager_MouseDown(object sender, MouseEventExtArgs e)
 {
